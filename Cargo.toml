@@ -1,0 +1,23 @@
+[package]
+name = "keepraw-pdf-unlocker"
+version = "0.1.0"
+edition = "2021"
+description = "Remove PDF owner-password restrictions with a supplied open password when required"
+build = "build.rs"
+
+[dependencies]
+qpdf = { version = "0.3.8", features = ["vendored"] }
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.38.0", default-features = false, features = ["wgpu", "default_fonts"] }
+rfd = { version = "0.18.0", default-features = false }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
